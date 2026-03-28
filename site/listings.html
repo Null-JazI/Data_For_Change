@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Listings — JobScope</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📊</div>
+      JobScope
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="listings.html" class="active">Job Listings</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="dashboard.html" class="nav-cta">View Analytics →</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-content">
+
+<!-- ─── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span style="color:rgba(255,255,255,.7);">Job Listings</span>
+      </div>
+      <h1>Analyzed Job Listings</h1>
+      <p>Browse <strong style="color:#93c5fd;">60+ scraped and cleaned</strong> job postings. Search, filter, and sort to find what matters to you.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Quick Stats ────────────────────────────────────────── -->
+<div style="background:var(--bg-alt);border-bottom:1px solid var(--border);padding:20px 0;">
+  <div class="container">
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">📋</span>
+        <div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Total Analyzed</div>
+          <div style="font-weight:800;color:var(--text);">60 Listings</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">🏢</span>
+        <div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Companies</div>
+          <div style="font-weight:800;color:var(--text);">30+ Top Employers</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">💰</span>
+        <div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Salary Range</div>
+          <div style="font-weight:800;color:var(--text);">$65K – $265K</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">📍</span>
+        <div>
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Locations</div>
+          <div style="font-weight:800;color:var(--text);">15+ Cities + Remote</div>
+        </div>
+      </div>
+      <div style="margin-left:auto;">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm" style="color:var(--accent);">
+          📊 View Analytics →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Search & Filter ────────────────────────────────────── -->
+<section class="section-sm">
+  <div class="container">
+
+    <div class="search-bar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="searchInput" class="search-input" type="text"
+          placeholder="Search titles, companies, skills…" />
+      </div>
+      <select id="catFilter"  class="filter-select"><option value="">All Categories</option></select>
+      <select id="locFilter"  class="filter-select"><option value="">All Locations</option></select>
+      <select id="typeFilter" class="filter-select"><option value="">All Work Types</option></select>
+      <select id="sortSelect" class="filter-select">
+        <option value="date-desc">Newest First</option>
+        <option value="salary-desc">Salary: High → Low</option>
+        <option value="salary-asc">Salary: Low → High</option>
+        <option value="company">Company A–Z</option>
+      </select>
+    </div>
+
+    <!-- Quick filter chips -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="chipFilters">
+      <span class="chip active" data-field="all">All Roles</span>
+      <span class="chip" data-field="cat" data-val="Engineering">Engineering</span>
+      <span class="chip" data-field="cat" data-val="Data Science">Data Science</span>
+      <span class="chip" data-field="cat" data-val="Analytics">Analytics</span>
+      <span class="chip" data-field="cat" data-val="ML/AI">ML / AI</span>
+      <span class="chip" data-field="cat" data-val="Product">Product</span>
+      <span class="chip" data-field="cat" data-val="Design">Design</span>
+      <span class="chip" data-field="type" data-val="Remote">🌐 Remote</span>
+    </div>
+
+    <div class="results-bar">
+      <div id="resultCount">Loading…</div>
+    </div>
+
+    <!-- Jobs Grid -->
+    <div class="grid grid-3" id="jobsGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px 0;">
+        <div class="spinner" style="margin:0 auto;"></div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination"></div>
+
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">📊 JobScope</div>
+        <p>Python-powered job market analytics. Lightweight, open, and easy to run locally.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="listings.html">Job Listings</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JobScope · Educational Project · Data for demonstration purposes.</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/listings.js"></script>
+<script>
+/* ── Quick-filter chips ── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#chipFilters .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#chipFilters .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const field = chip.dataset.field;
+      const val   = chip.dataset.val || '';
+      const catSel  = document.getElementById('catFilter');
+      const typeSel = document.getElementById('typeFilter');
+      if (field === 'all') { catSel.value = ''; typeSel.value = ''; }
+      else if (field === 'cat')  { catSel.value = val; typeSel.value = ''; }
+      else if (field === 'type') { typeSel.value = val; catSel.value = ''; }
+      catSel.dispatchEvent(new Event('change'));
+    });
+  });
+
+  /* Clear chips when dropdown changes */
+  ['catFilter','locFilter','typeFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      document.querySelectorAll('#chipFilters .chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('#chipFilters .chip[data-field="all"]').classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>

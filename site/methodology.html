@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology — JobScope</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📊</div>
+      JobScope
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="listings.html">Job Listings</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="methodology.html" class="active">Methodology</a></li>
+      <li><a href="dashboard.html" class="nav-cta">Explore Data →</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-content">
+
+<!-- ─── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span style="color:rgba(255,255,255,.7);">Methodology</span>
+      </div>
+      <h1>How JobScope Works</h1>
+      <p>A transparent explanation of our data collection, processing, skill extraction, and limitations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Content ───────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="method-section">
+
+      <!-- Overview -->
+      <div class="method-block fade-in">
+        <h3>
+          <div class="method-icon">📋</div>
+          Project Overview
+        </h3>
+        <p>
+          JobScope is a Python-powered job market analytics platform built as a portfolio and educational project.
+          The goal is to collect publicly available job listing data, process it with Python, and present the findings
+          as a clean, interactive website — <strong>without any backend server, database, or authentication system</strong>.
+        </p>
+        <p style="margin-top:12px;">
+          All processing happens via Python scripts that output lightweight JSON files.
+          The frontend reads those files directly, keeping the entire system simple enough to run with a single command.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+          <span class="badge badge-blue">Python 3.11+</span>
+          <span class="badge badge-teal">BeautifulSoup4</span>
+          <span class="badge badge-indigo">Pandas</span>
+          <span class="badge badge-green">Chart.js</span>
+          <span class="badge badge-orange">Vanilla JS</span>
+          <span class="badge badge-blue">No Backend</span>
+        </div>
+      </div>
+
+      <!-- Data Collection -->
+      <div class="method-block fade-in">
+        <h3>
+          <div class="method-icon">🔍</div>
+          Data Collection
+        </h3>
+        <p>
+          The scraper (<code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.85em;">scripts/scraper.py</code>)
+          targets publicly accessible job listing pages. We use <strong>requests</strong> for HTTP and
+          <strong>BeautifulSoup</strong> for HTML parsing. Key design decisions:
+        </p>
+        <ul>
+          <li>Respect <code style="background:var(--bg);padding:2px 5px;border-radius:4px;font-family:monospace;font-size:.85em;">robots.txt</code> — we do not scrape pages that disallow crawling.</li>
+          <li>Throttle requests with a configurable delay (default: 1.5 seconds between requests) to avoid rate limiting.</li>
+          <li>Include a realistic <code style="background:var(--bg);padding:2px 5px;border-radius:4px;font-family:monospace;font-size:.85em;">User-Agent</code> header to identify the scraper.</li>
+          <li>Fall back to sample/generated data when live scraping is unavailable — the site works either way.</li>
+          <li>Store raw scraped data in <code style="background:var(--bg);padding:2px 5px;border-radius:4px;font-family:monospace;font-size:.85em;">data/raw/</code> as CSV before any processing.</li>
+        </ul>
+        <div class="code-block">
+          <code>
+# scripts/scraper.py (simplified excerpt)<br>
+import requests, time<br>
+from bs4 import BeautifulSoup<br><br>
+HEADERS = {"User-Agent": "JobScope Educational Scraper/1.0"}<br>
+DELAY   = 1.5  # seconds between requests<br><br>
+def fetch_page(url):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;resp = requests.get(url, headers=HEADERS, timeout=10)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;resp.raise_for_status()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;time.sleep(DELAY)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return BeautifulSoup(resp.text, "html.parser")<br><br>
+def parse_job(card):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"title":    card.select_one(".job-title").text.strip(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"company":  card.select_one(".company-name").text.strip(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"location": card.select_one(".location").text.strip(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"salary":   card.select_one(".salary", default=""),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}
+          </code>
+        </div>
+      </div>
+
+      <!-- Data Cleaning -->
+      <div class="method-block fade-in">
+        <h3>
+          <div class="method-icon">🧹</div>
+          Data Cleaning &amp; Normalization
+        </h3>
+        <p>
+          Raw scraped data is messy. The cleaning script
+          (<code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.85em;">scripts/analyze.py</code>)
+          uses <strong>Pandas</strong> to apply the following transformations:
+        </p>
+        <ul>
+          <li><strong>Deduplication</strong> — remove exact duplicate listings based on title + company + location.</li>
+          <li><strong>Title normalization</strong> — map variants ("Sr. SWE", "Software Dev II") to canonical titles ("Software Engineer").</li>
+          <li><strong>Location normalization</strong> — standardize city/state format (e.g., "NYC" → "New York, NY").</li>
+          <li><strong>Salary parsing</strong> — extract min/max from strings like "$120,000 - $160,000/yr" using regex.</li>
+          <li><strong>Date standardization</strong> — parse "3 days ago", "Posted today", and ISO dates into a uniform YYYY-MM-DD format.</li>
+          <li><strong>Work type classification</strong> — detect "remote", "hybrid", "on-site" from descriptions and title fields.</li>
+        </ul>
+        <div class="code-block">
+          <code>
+# Salary parsing with regex<br>
+import re<br><br>
+def parse_salary(text):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if not text: return None, None<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nums = re.findall(r"\$?([\d,]+)[Kk]?", text)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nums = [int(n.replace(",","")) for n in nums]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if len(nums) == 2: return sorted(nums)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if len(nums) == 1: return nums[0], nums[0]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return None, None
+          </code>
+        </div>
+      </div>
+
+      <!-- Skill Extraction -->
+      <div class="method-block fade-in">
+        <h3>
+          <div class="method-icon">🔬</div>
+          Skill Extraction
+        </h3>
+        <p>
+          Skills are extracted from job descriptions using a <strong>keyword-matching dictionary</strong>.
+          Each skill has a list of aliases and variations — the extractor checks if any alias appears
+          (case-insensitive, whole-word match) in the cleaned description text.
+        </p>
+        <div class="code-block">
+          <code>
+SKILL_KEYWORDS = {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Python":         ["python"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"SQL":            ["sql", "mysql", "postgresql", "sqlite"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"JavaScript":     ["javascript", "js", "node.js", "nodejs"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"AWS":            ["aws", "amazon web services", "ec2", "s3", "lambda"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"React":          ["react", "reactjs", "react.js"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Docker":         ["docker", "containerization"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Machine Learning":["machine learning", "ml", "scikit-learn", "sklearn"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Communication":  ["communication", "verbal", "written communication"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Leadership":     ["leadership", "team lead", "mentoring", "mentorship"],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# ... 40+ more skills<br>
+}<br><br>
+def extract_skills(description):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;text = description.lower()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;found = []<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for skill, aliases in SKILL_KEYWORDS.items():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if any(alias in text for alias in aliases):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;found.append(skill)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return found
+          </code>
+        </div>
+        <p style="margin-top:16px;">
+          After extraction, skill frequency is computed across all listings.
+          A skill's "count" represents the number of distinct job postings that mention it —
+          not the total number of mentions within a single posting.
+        </p>
+      </div>
+
+      <!-- Output Format -->
+      <div class="method-block fade-in">
+        <h3>
+          <div class="method-icon">📤</div>
+          Output Format &amp; File Structure
+        </h3>
+        <p>The analysis script exports two primary files used by the website:</p>
+        <ul>
+          <li>
+            <strong>site/js/data.js</strong> — JavaScript file exporting all data as
+            <code style="background:var(--bg);padding:2px 5px;border-radius:4px;font-family:monospace;font-size:.85em;">const</code> variables.
+            Loaded as a script tag — avoids CORS issues with <code style="font-family:monospace;font-size:.85em;">file://</code> protocol.
+          </li>
+          <li>
+            <strong>data/processed/dashboard_stats.json</strong> — aggregated statistics (top skills, salaries, trends).
+          </li>
+          <li>
+            <strong>data/processed/jobs_cleaned.json</strong> — the full cleaned job listing array.
+          </li>
+          <li>
+            <strong>data/raw/sample_jobs.csv</strong> — the raw scraped/generated data before cleaning.
+          </li>
+        </ul>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px;font-family:monospace;font-size:.83rem;line-height:1.8;color:var(--text-secondary);">
+          Data_For_Change/<br>
+          ├── site/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← frontend (serve from here)<br>
+          │&nbsp;&nbsp; ├── index.html<br>
+          │&nbsp;&nbsp; ├── dashboard.html<br>
+          │&nbsp;&nbsp; ├── listings.html<br>
+          │&nbsp;&nbsp; ├── insights.html<br>
+          │&nbsp;&nbsp; ├── methodology.html<br>
+          │&nbsp;&nbsp; ├── css/style.css<br>
+          │&nbsp;&nbsp; └── js/ (data.js, main.js, dashboard.js, listings.js)<br>
+          ├── scripts/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← Python pipeline<br>
+          │&nbsp;&nbsp; ├── generate_data.py<br>
+          │&nbsp;&nbsp; ├── scraper.py<br>
+          │&nbsp;&nbsp; └── analyze.py<br>
+          ├── data/<br>
+          │&nbsp;&nbsp; ├── raw/sample_jobs.csv<br>
+          │&nbsp;&nbsp; └── processed/ (JSON outputs)<br>
+          └── README.md
+        </div>
+      </div>
+
+      <!-- Limitations -->
+      <div class="method-block fade-in">
+        <h3>
+          <div class="method-icon">⚠️</div>
+          Limitations &amp; Caveats
+        </h3>
+        <p style="margin-bottom:16px;">
+          This project is built for education and portfolio purposes. There are important limitations to be aware of:
+        </p>
+        <div class="limitation-item">
+          <div class="limitation-dot"></div>
+          <div>
+            <strong>Sample Size</strong> — 487 jobs is a small sample of the real market. Conclusions should be directional, not definitive. A production system would analyze tens of thousands of listings.
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-dot"></div>
+          <div>
+            <strong>Salary Data Gaps</strong> — Only ~74% of analyzed listings include salary information. Companies that hide compensation skew averages. Reported averages favor companies that disclose pay.
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-dot"></div>
+          <div>
+            <strong>Recency</strong> — Data was collected during a specific time window (Jan–Mar 2026). Job market conditions shift rapidly, especially in tech. This data may not reflect conditions at time of reading.
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-dot"></div>
+          <div>
+            <strong>Source Bias</strong> — Job listings from LinkedIn and Indeed skew toward corporate/tech roles. Freelance, agency, and government positions are underrepresented.
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-dot"></div>
+          <div>
+            <strong>Skill Extraction Accuracy</strong> — Keyword matching is fast but imprecise. It may miss skills described with unusual wording and can over-count broad terms like "communication."
+          </div>
+        </div>
+        <div class="limitation-item">
+          <div class="limitation-dot"></div>
+          <div>
+            <strong>Scraping Fragility</strong> — HTML structure of job listing sites changes frequently. Scrapers require maintenance. The included <code style="font-family:monospace;font-size:.85em;">generate_data.py</code> script generates realistic synthetic data so the site always works.
+          </div>
+        </div>
+      </div>
+
+      <!-- Ethical Use -->
+      <div class="method-block fade-in" style="background:linear-gradient(135deg,rgba(37,99,235,.04),rgba(13,148,136,.04));border-color:rgba(37,99,235,.15);">
+        <h3>
+          <div class="method-icon" style="background:rgba(5,150,105,.1);">✅</div>
+          Ethical Use &amp; Responsible Scraping
+        </h3>
+        <p>
+          JobScope is built with responsible data practices in mind:
+        </p>
+        <ul>
+          <li>We only collect publicly visible job listing data — no login-required pages.</li>
+          <li>No personal data (resumes, user profiles, contact info) is collected or stored.</li>
+          <li>Rate limiting is enforced to avoid placing load on source servers.</li>
+          <li>This project is for <strong>educational and portfolio use only</strong> — not commercial deployment.</li>
+          <li>Data is presented in aggregate form to identify trends, not to republish individual listings at scale.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">📊 JobScope</div>
+        <p>Python-powered job market analytics. Lightweight, open, and easy to run locally.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="listings.html">Job Listings</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JobScope · Educational Project · Data for demonstration purposes.</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

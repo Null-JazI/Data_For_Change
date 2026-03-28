@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobScope — Understand the Job Market Before You Enter It</title>
+  <meta name="description" content="JobScope analyzes thousands of job listings so you can understand what employers really want, which skills matter most, and where the opportunities are." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+
+<!-- ─── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📊</div>
+      JobScope
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="listings.html">Job Listings</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="dashboard.html" class="nav-cta">Explore Data →</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── Hero ──────────────────────────────────────────────── -->
+<div class="page-content">
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Live Job Market Intelligence
+      </div>
+      <h1>
+        Understand the Job Market<br>
+        <span class="highlight">Before You Enter It</span>
+      </h1>
+      <p class="hero-subtitle">
+        Most people apply to jobs without understanding what employers actually want.
+        JobScope analyzes hundreds of real job listings to surface the skills, salaries,
+        and trends that matter most — so you can prepare smarter, not harder.
+      </p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Explore Dashboard
+        </a>
+        <a href="listings.html" class="btn btn-outline">
+          View Job Listings →
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">487</div>
+          <div class="hero-stat-label">Jobs Analyzed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">18+</div>
+          <div class="hero-stat-label">Skills Tracked</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">$112K</div>
+          <div class="hero-stat-label">Avg. Salary</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">34</div>
+          <div class="hero-stat-label">Hiring Locations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Problem Section ────────────────────────────────────── -->
+<section class="section" style="background:var(--card);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">The Problem</div>
+      <h2>The job market is a black box — until now</h2>
+      <p>Job seekers waste months preparing for skills that aren't in demand, applying for roles that don't match their background, and guessing at salary expectations. We fix that.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="feature-card fade-in delay-1">
+        <div class="feature-icon" style="background:rgba(220,38,38,.1);">😓</div>
+        <h3>No Clear Signal</h3>
+        <p>Most job listings are generic. It's hard to know which skills actually matter versus which are just buzzwords written by HR.</p>
+      </div>
+      <div class="feature-card fade-in delay-2">
+        <div class="feature-icon" style="background:rgba(217,119,6,.1);">📉</div>
+        <h3>Unrealistic Expectations</h3>
+        <p>Students often over- or under-estimate salaries. Market-level data helps you negotiate with confidence and set realistic goals.</p>
+      </div>
+      <div class="feature-card fade-in delay-3">
+        <div class="feature-icon" style="background:rgba(79,70,229,.1);">🗺️</div>
+        <h3>Poor Preparation</h3>
+        <p>Without knowing what employers want, people spend years learning things that aren't valued. Data-driven preparation changes that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── How It Works ─────────────────────────────────────────── -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header fade-in" style="margin:0 auto 56px;">
+      <div class="section-tag" style="color:#93c5fd;">
+        <span style="background:#93c5fd;"></span>
+        How It Works
+      </div>
+      <h2 style="color:#fff;">Powered by Python, presented beautifully</h2>
+      <p style="color:rgba(255,255,255,.5);">Four simple steps from raw job data to career-ready insights.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="step-card fade-in">
+        <div class="step-number">01</div>
+        <div class="step-icon">🔍</div>
+        <h3>Scrape & Collect</h3>
+        <p>Python scripts gather job listings from public sources using BeautifulSoup and requests, pulling titles, descriptions, salaries, and locations.</p>
+      </div>
+      <div class="step-card fade-in delay-1">
+        <div class="step-number">02</div>
+        <div class="step-icon">🧹</div>
+        <h3>Clean & Normalize</h3>
+        <p>Pandas removes duplicates, normalizes location names, standardizes job titles, and parses salary ranges into structured fields.</p>
+      </div>
+      <div class="step-card fade-in delay-2">
+        <div class="step-number">03</div>
+        <div class="step-icon">🔬</div>
+        <h3>Extract & Analyze</h3>
+        <p>A keyword-matching engine extracts 50+ skills from each job description. Frequency counts, trends, and averages are computed automatically.</p>
+      </div>
+      <div class="step-card fade-in delay-3">
+        <div class="step-number">04</div>
+        <div class="step-icon">✨</div>
+        <h3>Visualize & Explore</h3>
+        <p>Clean JSON output files feed this dashboard. Charts, filters, and insights update instantly — no backend, no database required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Features ─────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">What You Get</div>
+      <h2>Everything you need to navigate the job market</h2>
+      <p>From raw salary data to skill gap analysis — all in one place.</p>
+    </div>
+    <div class="grid grid-3">
+      <a href="dashboard.html" class="feature-card fade-in" style="text-decoration:none;color:inherit;">
+        <div class="feature-icon" style="background:rgba(37,99,235,.1);">📊</div>
+        <h3>Market Dashboard</h3>
+        <p>Interactive charts showing top job titles, most-requested skills, salary distributions, location demand, and posting frequency trends.</p>
+        <div style="margin-top:16px;font-size:.85rem;font-weight:600;color:var(--accent);">Explore Dashboard →</div>
+      </a>
+      <a href="listings.html" class="feature-card fade-in delay-1" style="text-decoration:none;color:inherit;">
+        <div class="feature-icon" style="background:rgba(13,148,136,.1);">📋</div>
+        <h3>Searchable Listings</h3>
+        <p>Browse 60+ analyzed job postings. Filter by role, location, work type, and salary. Sort by date, pay, or company name.</p>
+        <div style="margin-top:16px;font-size:.85rem;font-weight:600;color:var(--teal);">Browse Listings →</div>
+      </a>
+      <a href="insights.html" class="feature-card fade-in delay-2" style="text-decoration:none;color:inherit;">
+        <div class="feature-icon" style="background:rgba(79,70,229,.1);">🧠</div>
+        <h3>Career Insights</h3>
+        <p>Role-by-role breakdowns of required skills, salary ranges, demand trends, and beginner recommendations tailored to students.</p>
+        <div style="margin-top:16px;font-size:.85rem;font-weight:600;color:var(--indigo);">View Insights →</div>
+      </a>
+      <div class="feature-card fade-in delay-1">
+        <div class="feature-icon" style="background:rgba(5,150,105,.1);">💰</div>
+        <h3>Salary Benchmarks</h3>
+        <p>See real salary ranges by role and region. Understand what entry-level vs. senior positions actually pay — not LinkedIn's inflated guesses.</p>
+      </div>
+      <div class="feature-card fade-in delay-2">
+        <div class="feature-icon" style="background:rgba(234,88,12,.1);">📈</div>
+        <h3>Trend Analysis</h3>
+        <p>Posting volume trends over 12 weeks help you spot which roles are growing or contracting, and time your job search strategically.</p>
+      </div>
+      <div class="feature-card fade-in delay-3">
+        <div class="feature-icon" style="background:rgba(124,58,237,.1);">🎯</div>
+        <h3>Skill Prioritization</h3>
+        <p>Know exactly which technical and soft skills appear most often — so you invest your learning time where it will pay off most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Mini Stat Banner ───────────────────────────────────── -->
+<section class="section-sm" style="background:linear-gradient(135deg,#0f2d52,#1a1a5e);border-top:1px solid rgba(255,255,255,.06);">
+  <div class="container">
+    <div class="grid grid-4">
+      <div style="text-align:center;" class="fade-in">
+        <div style="font-size:2.2rem;font-weight:900;color:#fff;letter-spacing:-.04em;">Python</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">#1 Requested Skill</div>
+      </div>
+      <div style="text-align:center;" class="fade-in delay-1">
+        <div style="font-size:2.2rem;font-weight:900;color:#fff;letter-spacing:-.04em;">+41%</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">ML/AI Role Growth YoY</div>
+      </div>
+      <div style="text-align:center;" class="fade-in delay-2">
+        <div style="font-size:2.2rem;font-weight:900;color:#fff;letter-spacing:-.04em;">New York</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">Top Hiring City</div>
+      </div>
+      <div style="text-align:center;" class="fade-in delay-3">
+        <div style="font-size:2.2rem;font-weight:900;color:#fff;letter-spacing:-.04em;">$108K</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;">Median Tech Salary</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA Section ───────────────────────────────────────── -->
+<section class="section" style="background:var(--card);border-top:1px solid var(--border);">
+  <div class="container" style="text-align:center;">
+    <div class="fade-in">
+      <div class="section-tag" style="justify-content:center;">Get Started</div>
+      <h2 style="margin-bottom:16px;">Ready to understand the market?</h2>
+      <p style="max-width:500px;margin:0 auto 40px;font-size:1rem;">
+        Dive into the dashboard to explore trends, or browse job listings to see what employers are actually asking for.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="dashboard.html" class="btn btn-primary" style="font-size:.95rem;padding:14px 32px;">
+          Open Dashboard
+        </a>
+        <a href="insights.html" class="btn btn-teal" style="font-size:.95rem;padding:14px 32px;">
+          Career Insights
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">📊 JobScope</div>
+        <p>A Python-powered job market analytics platform built to help students and job seekers understand real demand before entering the workforce.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="listings.html">Job Listings</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tech Stack</h4>
+        <ul>
+          <li><a href="methodology.html">Python / BeautifulSoup</a></li>
+          <li><a href="methodology.html">Pandas / Analysis</a></li>
+          <li><a href="methodology.html">Chart.js</a></li>
+          <li><a href="methodology.html">Vanilla HTML / CSS / JS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JobScope · Educational & Portfolio Project · Data is for demonstration purposes.</p>
+      <p>Built with Python + Chart.js · No backend required</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

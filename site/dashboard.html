@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — JobScope</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📊</div>
+      JobScope
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="listings.html">Job Listings</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="listings.html" class="nav-cta">Browse Listings →</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-content">
+
+<!-- ─── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span style="color:rgba(255,255,255,.7);">Dashboard</span>
+      </div>
+      <h1>Job Market Dashboard</h1>
+      <p>Real-time analytics from <strong id="stat-total-jobs" style="color:#93c5fd;">487</strong> job listings collected and analyzed by Python scripts.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── KPI Stats ───────────────────────────────────────────── -->
+<section class="section-sm" style="background:var(--bg-alt);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="grid grid-4">
+      <div class="stat-card fade-in">
+        <div class="stat-icon blue">📋</div>
+        <div>
+          <div class="stat-label">Total Jobs</div>
+          <div class="stat-value" id="stat-total-jobs-kpi">487</div>
+          <div class="stat-sub">from 156 companies</div>
+        </div>
+      </div>
+      <div class="stat-card fade-in delay-1">
+        <div class="stat-icon green">💰</div>
+        <div>
+          <div class="stat-label">Avg. Salary</div>
+          <div class="stat-value" id="stat-avg-salary">$112K</div>
+          <div class="stat-sub">Median: $108K</div>
+        </div>
+      </div>
+      <div class="stat-card fade-in delay-2">
+        <div class="stat-icon teal">🏆</div>
+        <div>
+          <div class="stat-label">Top Skill</div>
+          <div class="stat-value" style="font-size:1.3rem;" id="stat-top-skill">Python</div>
+          <div class="stat-sub">234 postings mention it</div>
+        </div>
+      </div>
+      <div class="stat-card fade-in delay-3">
+        <div class="stat-icon indigo">📍</div>
+        <div>
+          <div class="stat-label">Top Location</div>
+          <div class="stat-value" style="font-size:1.15rem;" id="stat-top-location">New York, NY</div>
+          <div class="stat-sub">78 open roles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Charts Row 1 ───────────────────────────────────────── -->
+<section class="section-sm">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:start;">
+
+      <!-- Top Job Titles -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="card-title">
+            <span style="width:28px;height:28px;background:rgba(37,99,235,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;">📋</span>
+            Top Job Titles
+          </div>
+          <span class="badge badge-blue">By posting count</span>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-container" style="height:340px;">
+            <canvas id="chartTitles"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Skills -->
+      <div class="card fade-in delay-1">
+        <div class="card-header">
+          <div class="card-title">
+            <span style="width:28px;height:28px;background:rgba(13,148,136,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;">🔧</span>
+            Most Requested Skills
+          </div>
+          <span class="badge badge-teal">Across all listings</span>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-container" style="height:340px;">
+            <canvas id="chartSkills"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Charts Row 2 ───────────────────────────────────────── -->
+<section class="section-sm" style="padding-top:0;">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:start;">
+
+      <!-- Salary Distribution -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="card-title">
+            <span style="width:28px;height:28px;background:rgba(5,150,105,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;">💰</span>
+            Salary Distribution
+          </div>
+          <span class="badge badge-green">Listings with salary data</span>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-container" style="height:280px;">
+            <canvas id="chartSalary"></canvas>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;display:flex;gap:24px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Most Common Range</div>
+            <div style="font-size:1rem;font-weight:700;color:var(--text);margin-top:3px;">$100K–$120K</div>
+          </div>
+          <div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Average</div>
+            <div style="font-size:1rem;font-weight:700;color:var(--text);margin-top:3px;">$112,500</div>
+          </div>
+          <div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Listings w/ Salary</div>
+            <div style="font-size:1rem;font-weight:700;color:var(--text);margin-top:3px;">362 / 487</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="card fade-in delay-1">
+        <div class="card-header">
+          <div class="card-title">
+            <span style="width:28px;height:28px;background:rgba(79,70,229,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;">🗂️</span>
+            Jobs by Category
+          </div>
+          <span class="badge badge-indigo">Role distribution</span>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-container" style="height:300px;">
+            <canvas id="chartCategories"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Charts Row 3 ───────────────────────────────────────── -->
+<section class="section-sm" style="padding-top:0;padding-bottom:0;">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:start;">
+
+      <!-- Top Locations -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="card-title">
+            <span style="width:28px;height:28px;background:rgba(234,88,12,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;">📍</span>
+            Jobs by Location
+          </div>
+          <span class="badge badge-orange">Top 10 cities</span>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-container" style="height:300px;">
+            <canvas id="chartLocations"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Posting Trends -->
+      <div class="card fade-in delay-1">
+        <div class="card-header">
+          <div class="card-title">
+            <span style="width:28px;height:28px;background:rgba(37,99,235,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;">📈</span>
+            Posting Volume Trend
+          </div>
+          <span class="badge badge-blue">Jan – Mar 2026</span>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-container" style="height:300px;">
+            <canvas id="chartTrends"></canvas>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;font-size:.83rem;color:var(--text-muted);">
+          📈 <strong style="color:var(--success);">+154% increase</strong> in job postings over the 12-week analysis window — a strong indicator of growing market demand.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Data Table: Top Skills ─────────────────────────────── -->
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="card-title">
+          <span style="font-size:16px;">🔧</span>
+          Full Skill Frequency Table
+        </div>
+        <a href="insights.html" class="btn btn-ghost btn-sm">Career Insights →</a>
+      </div>
+      <div style="padding:0 24px 24px;">
+        <table style="width:100%;border-collapse:collapse;font-size:.875rem;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border);">
+              <th style="padding:12px 8px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Rank</th>
+              <th style="padding:12px 8px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Skill</th>
+              <th style="padding:12px 8px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Postings</th>
+              <th style="padding:12px 8px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;width:200px;">Frequency</th>
+              <th style="padding:12px 8px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Type</th>
+            </tr>
+          </thead>
+          <tbody id="skillsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">📊 JobScope</div>
+        <p>Python-powered job market analytics. Lightweight, open, and easy to run locally.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="listings.html">Job Listings</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JobScope · Educational Project · Data for demonstration purposes.</p>
+      <p>Last updated: March 27, 2026</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+/* Build skills table after DOM + data loaded */
+document.addEventListener('DOMContentLoaded', () => {
+  const tbody = document.getElementById('skillsTable');
+  if (!tbody || !window.DASHBOARD_STATS) return;
+  const max = DASHBOARD_STATS.top_skills[0].count;
+  const typeMap = {
+    Python:'Technical', SQL:'Technical', JavaScript:'Technical',
+    Communication:'Soft', AWS:'Technical', React:'Technical', Git:'Technical',
+    Excel:'Technical', Leadership:'Soft', Java:'Technical', Docker:'Technical',
+    'Machine Learning':'Technical', TypeScript:'Technical',
+    'Data Analysis':'Technical', Tableau:'Technical', Kubernetes:'Technical',
+    'Power BI':'Technical', TensorFlow:'Technical'
+  };
+  const badgeMap = {Technical:'badge-blue', Soft:'badge-teal'};
+  DASHBOARD_STATS.top_skills.forEach((s, i) => {
+    const pct = Math.round((s.count / max) * 100);
+    const type = typeMap[s.skill] || 'Technical';
+    tbody.insertAdjacentHTML('beforeend', `
+      <tr style="border-bottom:1px solid var(--border-light);">
+        <td style="padding:12px 8px;color:var(--text-muted);font-weight:700;">${i+1}</td>
+        <td style="padding:12px 8px;font-weight:600;">${s.skill}</td>
+        <td style="padding:12px 8px;color:var(--text-secondary);">${s.count}</td>
+        <td style="padding:12px 8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;">
+              <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:3px;"></div>
+            </div>
+            <span style="font-size:.75rem;color:var(--text-muted);width:36px;">${pct}%</span>
+          </div>
+        </td>
+        <td style="padding:12px 8px;"><span class="badge ${badgeMap[type]}">${type}</span></td>
+      </tr>`);
+  });
+  /* Also sync the KPI card */
+  const kpi = document.getElementById('stat-total-jobs-kpi');
+  if (kpi) JobScope.animateCounter(kpi, DASHBOARD_STATS.total_jobs);
+});
+</script>
+</body>
+</html>

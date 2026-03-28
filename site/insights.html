@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Insights — JobScope</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📊</div>
+      JobScope
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="listings.html">Job Listings</a></li>
+      <li><a href="insights.html" class="active">Insights</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="listings.html" class="nav-cta">Browse Listings →</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-content">
+
+<!-- ─── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span style="color:rgba(255,255,255,.7);">Career Insights</span>
+      </div>
+      <h1>Career Insights</h1>
+      <p>Data-driven guidance on what skills to learn, which roles are growing, and where to focus your energy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Top Skills to Learn ───────────────────────────────── -->
+<section class="section" style="background:var(--card);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="grid grid-2" style="gap:48px;align-items:start;">
+      <div>
+        <div class="section-tag">Skill Demand</div>
+        <h2 style="margin-bottom:16px;">Most Valuable Skills Right Now</h2>
+        <p style="margin-bottom:32px;">
+          Based on keyword analysis of 487 job postings, these are the skills mentioned most frequently.
+          Technical skills dominate, but <strong>Communication</strong> cracks the top 5 — a reminder that soft skills matter too.
+        </p>
+        <div id="skillRankList"></div>
+      </div>
+      <div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;" class="fade-in">
+          <h3 style="margin-bottom:20px;">🎓 What Should Students Learn?</h3>
+          <div id="beginnerRecs"></div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,#0f2d52,#1a1a5e);border-radius:var(--radius-lg);padding:32px;margin-top:24px;" class="fade-in">
+          <h3 style="color:#fff;margin-bottom:8px;">The Python + SQL Combo</h3>
+          <p style="color:rgba(255,255,255,.55);font-size:.9rem;margin-bottom:20px;">
+            These two skills appear in <strong style="color:#93c5fd;">85%</strong> of entry-level tech roles.
+            Mastering them opens doors to Data Analyst, Business Analyst, Backend Engineer, and Data Science paths simultaneously.
+          </p>
+          <div style="display:flex;gap:12px;">
+            <div style="flex:1;background:rgba(255,255,255,.08);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-size:1.6rem;font-weight:900;color:#fff;">234</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Python mentions</div>
+            </div>
+            <div style="flex:1;background:rgba(255,255,255,.08);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-size:1.6rem;font-weight:900;color:#fff;">198</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">SQL mentions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Career Paths ───────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Career Paths</div>
+      <h2>Role-by-Role Breakdown</h2>
+      <p>Salary ranges, skill requirements, and demand trends for the most common roles in our dataset.</p>
+    </div>
+    <div class="grid grid-3" id="careerPathGrid"></div>
+  </div>
+</section>
+
+<!-- ─── Regional Insights ─────────────────────────────────── -->
+<section class="section" style="background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Regional Demand</div>
+      <h2>Where the Opportunities Are</h2>
+      <p>Different markets favor different industries. Here's where each region concentrates its hiring.</p>
+    </div>
+    <div class="grid grid-4" id="regionalGrid"></div>
+  </div>
+</section>
+
+<!-- ─── Salary Benchmarks ─────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Compensation</div>
+      <h2>Salary Benchmarks by Role</h2>
+      <p>Approximate entry-level to senior salary ranges observed across listings in our dataset.</p>
+    </div>
+    <div class="card fade-in">
+      <div style="padding:24px;overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.875rem;min-width:600px;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border);">
+              <th style="padding:12px 16px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Role</th>
+              <th style="padding:12px 16px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Entry Level</th>
+              <th style="padding:12px 16px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Senior Level</th>
+              <th style="padding:12px 16px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Demand Trend</th>
+              <th style="padding:12px 16px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:700;">Difficulty</th>
+            </tr>
+          </thead>
+          <tbody id="salaryTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">📊 JobScope</div>
+        <p>Python-powered job market analytics. Lightweight, open, and easy to run locally.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="listings.html">Job Listings</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JobScope · Educational Project · Data for demonstration purposes.</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ── Top Skills list ── */
+  const skillList = document.getElementById('skillRankList');
+  if (skillList && window.DASHBOARD_STATS) {
+    const max = DASHBOARD_STATS.top_skills[0].count;
+    DASHBOARD_STATS.top_skills.slice(0,12).forEach((s,i) => {
+      const pct = Math.round((s.count / max)*100);
+      skillList.insertAdjacentHTML('beforeend',`
+        <div class="skill-row fade-in" style="transition-delay:${i*0.05}s">
+          <span class="skill-rank">${i+1}</span>
+          <span class="skill-name">${s.skill}</span>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <span class="skill-count">${s.count}</span>
+        </div>`);
+    });
+  }
+
+  /* ── Beginner Recommendations ── */
+  const recContainer = document.getElementById('beginnerRecs');
+  if (recContainer && window.INSIGHTS_DATA) {
+    INSIGHTS_DATA.beginner_recommendations.forEach((r,i) => {
+      recContainer.insertAdjacentHTML('beforeend',`
+        <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-light);
+          ${i===INSIGHTS_DATA.beginner_recommendations.length-1?'border-bottom:none;':''}">
+          <div style="font-size:1.6rem;flex-shrink:0;margin-top:2px;">${r.icon}</div>
+          <div>
+            <div style="font-weight:700;color:var(--text);margin-bottom:4px;">${r.title}</div>
+            <div style="font-size:.83rem;color:var(--text-muted);line-height:1.7;">${r.detail}</div>
+          </div>
+        </div>`);
+    });
+  }
+
+  /* ── Career Path Cards ── */
+  const cpGrid = document.getElementById('careerPathGrid');
+  if (cpGrid && window.INSIGHTS_DATA) {
+    const diffColors = {
+      'Beginner-Friendly':'badge-green',
+      'Moderate':'badge-blue',
+      'Advanced':'badge-indigo'
+    };
+    INSIGHTS_DATA.career_paths.forEach((cp,i) => {
+      cpGrid.insertAdjacentHTML('beforeend',`
+        <div class="career-path-card fade-in" style="transition-delay:${i*0.07}s">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <h3 style="font-size:1.05rem;">${cp.title}</h3>
+            <span class="badge ${diffColors[cp.difficulty]||'badge-blue'}">${cp.difficulty}</span>
+          </div>
+          <p>${cp.description}</p>
+          <div style="display:flex;gap:16px;margin:16px 0;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Entry Salary</div>
+              <div style="font-weight:700;color:var(--success);margin-top:2px;">${cp.entry_salary}</div>
+            </div>
+            <div>
+              <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Senior Salary</div>
+              <div style="font-weight:700;color:var(--text);margin-top:2px;">${cp.senior_salary}</div>
+            </div>
+            <div>
+              <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Demand</div>
+              <div style="font-weight:700;color:var(--accent);margin-top:2px;">${cp.demand_trend}</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${cp.top_skills.map(s=>`<span class="skill-badge">${s}</span>`).join('')}
+          </div>
+        </div>`);
+    });
+  }
+
+  /* ── Regional Grid ── */
+  const regGrid = document.getElementById('regionalGrid');
+  if (regGrid && window.INSIGHTS_DATA) {
+    const icons = ['🗽','🌉','🌲','🤠','🌐','🏛️','🏙️','🎬'];
+    INSIGHTS_DATA.regional_insights.forEach((r,i) => {
+      regGrid.insertAdjacentHTML('beforeend',`
+        <div class="card fade-in" style="transition-delay:${i*0.06}s">
+          <div class="card-body">
+            <div style="font-size:2rem;margin-bottom:12px;">${icons[i]||'📍'}</div>
+            <h4 style="margin-bottom:6px;">${r.region}</h4>
+            <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.6;">${r.strength}</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Avg. Salary</div>
+            <div style="font-size:1.1rem;font-weight:800;color:var(--success);margin-top:3px;">${r.avg_salary}</div>
+          </div>
+        </div>`);
+    });
+  }
+
+  /* ── Salary Table ── */
+  const salTbl = document.getElementById('salaryTable');
+  if (salTbl && window.INSIGHTS_DATA) {
+    const diffColors = {'Beginner-Friendly':'badge-green','Moderate':'badge-blue','Advanced':'badge-indigo'};
+    const trendColors = cp => {
+      const n = parseFloat(cp.replace(/[^0-9.]/g,''));
+      if (n >= 30) return 'color:#059669;font-weight:700;';
+      if (n >= 15) return 'color:var(--accent);font-weight:600;';
+      return 'color:var(--text-muted);';
+    };
+    INSIGHTS_DATA.career_paths.forEach(cp => {
+      salTbl.insertAdjacentHTML('beforeend',`
+        <tr style="border-bottom:1px solid var(--border-light);">
+          <td style="padding:14px 16px;font-weight:700;">${cp.title}</td>
+          <td style="padding:14px 16px;color:var(--text-secondary);">${cp.entry_salary}</td>
+          <td style="padding:14px 16px;color:var(--text-secondary);">${cp.senior_salary}</td>
+          <td style="padding:14px 16px;${trendColors(cp.demand_trend)}">${cp.demand_trend}</td>
+          <td style="padding:14px 16px;"><span class="badge ${diffColors[cp.difficulty]||'badge-blue'}">${cp.difficulty}</span></td>
+        </tr>`);
+    });
+  }
+
+  /* Trigger fade-ins */
+  setTimeout(() => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.05 });
+      obs.observe(el);
+    });
+  }, 50);
+});
+</script>
+</body>
+</html>
